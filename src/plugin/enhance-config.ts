@@ -91,10 +91,7 @@ export async function enhanceConfig(
           // Add additional metadata based on model type
           if (modelType === 'embedding') {
             embeddingModelsCount++
-            modelConfig.modalities = {
-              input: ["text"],
-              output: ["embedding"]
-            }
+            continue // Skip embedding models — opencode's schema doesn't support "embedding" modality
           } else if (modelType === 'chat') {
             chatModelsCount++
             modelConfig.modalities = {
